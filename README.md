@@ -1,68 +1,20 @@
 # Shiftline
 
-- [Shock index](shock-index/index.html)
-- [qSOFA](qsofa/index.html)
-- [ROX index](rox-index/index.html)
-- [Albumin-adjusted anion gap](albumin-adjusted-anion-gap/index.html)
-- [Modified shock index](modified-shock-index/index.html)
-- [Plasma osmolality](plasma-osmolality/index.html)
+16 standalone calculators. Choose a topic or search by measurement. Each page has a blank worksheet, a locked example, an equation and linked evidence.
 
-# Emergency Medicine
-
-[Open the calculator site](https://joshdrobert.github.io/ed/). All calculations use the inputs on this page. No account, remote model or server-side computation is required.
-
-## Reproduce the examples
-
-Open index.html, select a measure and choose Try example. Use Start blank before entering new values.
-
-### [Shock index](https://joshdrobert.github.io/ed/#shock-index)
-
-Compare heart rate with systolic pressure from the same set of vital signs.
-
-Heart rate ÷ systolic pressure
-
-Heart rate (beats/min) = 105.0 · Systolic pressure (mmHg) = 120.0 → 0.875 index
-
-Rate-limiting drugs can blunt tachycardia. A single value cannot exclude shock.
-
-[The shock index as a predictor of vasopressor use in emergency department patients with severe sepsis.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3952891/) · Introduction, shock index definition in an emergency department sepsis cohort
-
-### [qSOFA](https://joshdrobert.github.io/ed/#qsofa)
-
-Count bedside markers of poor outcomes in adults with suspected infection outside the ICU.
-
-One point each for respiratory rate ≥ 22/min, systolic pressure ≤ 100 mmHg and altered mentation
-
-Respiratory rate ≥ 22/min (yes/no) = 1.0 · Systolic pressure ≤ 100 mmHg (yes/no) = 1.0 · Altered mentation (yes/no) = 0.0 → 2.0 points
-
-Use with clinical assessment. The score alone cannot diagnose or exclude sepsis.
-
-[The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3).](https://pmc.ncbi.nlm.nih.gov/articles/PMC4968574/) · Sepsis-3 consensus, Box 4 and the qSOFA discussion
-
-### [ROX index](https://joshdrobert.github.io/ed/#rox-index)
-
-Track oxygenation relative to respiratory rate during high-flow nasal oxygen therapy.
-
-(SpO₂ as a percentage ÷ FiO₂ as a fraction) ÷ respiratory rate
-
-SpO₂ (%) = 94.0 · FiO₂ (fraction) = 0.5 · Respiratory rate (breaths/min) = 25.0 → 7.52 index
-
-Interpret serial values in the context of time on high-flow therapy. A single reading cannot determine the need for intubation.
-
-[An Index Combining Respiratory Rate and Oxygenation to Predict Outcome of Nasal High-Flow Therapy.](https://pubmed.ncbi.nlm.nih.gov/30576221/) · Roca et al., abstract objectives and validation cohort with pneumonia
-
-### [Albumin-adjusted anion gap](https://joshdrobert.github.io/ed/#albumin-adjusted-anion-gap)
-
-Adjust a reported anion gap for the difference between measured and reference albumin.
-
-Reported gap + 2.5 × (reference albumin − measured albumin)
-
-Reported anion gap (mEq/L) = 12.0 · Measured albumin (g/dL) = 2.4 · Reference albumin (g/dL) = 4.0 → 16.0 mEq/L
-
-Use the local albumin reference and an unadjusted gap. Applying this correction twice distorts the result.
-
-[Anion gap and hypoalbuminemia.](https://pubmed.ncbi.nlm.nih.gov/9824071/) · Figge et al., abstract conclusions for albumin in g/dL
-
-## Scope of verification
-
-Example arithmetic and browser behavior are software checks. Clinical performance, usability with practicing physicians and effects on patient outcomes have not been established for this implementation.
+- [Shock index](shock-index/index.html) · Heart rate ÷ systolic pressure · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3952891/) · [Further reading](https://pubmed.ncbi.nlm.nih.gov/31616192/)
+- [qSOFA](qsofa/index.html) · One point each for respiratory rate ≥ 22/min, systolic pressure ≤ 100 mmHg and altered mentation · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4968574/) · [Further reading](https://pubmed.ncbi.nlm.nih.gov/26903338/)
+- [ROX index](rox-index/index.html) · (SpO₂ as a percentage ÷ FiO₂ as a fraction) ÷ respiratory rate · [Source](https://pubmed.ncbi.nlm.nih.gov/30576221/) · [Further reading](https://pubmed.ncbi.nlm.nih.gov/31635957/)
+- [Albumin-adjusted anion gap](albumin-adjusted-anion-gap/index.html) · Reported gap + 2.5 × (reference albumin − measured albumin) · [Source](https://pubmed.ncbi.nlm.nih.gov/9824071/) · [Further reading](https://pubmed.ncbi.nlm.nih.gov/16310513/)
+- [Modified shock index](modified-shock-index/index.html) · Heart rate ÷ mean arterial pressure · [Source](https://pubmed.ncbi.nlm.nih.gov/35696802/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC6698590/)
+- [Plasma osmolality](plasma-osmolality/index.html) · 2 × sodium + glucose ÷ 18 + BUN ÷ 2.8 · [Source](https://pubmed.ncbi.nlm.nih.gov/27343561/) · [Further reading](https://pubmed.ncbi.nlm.nih.gov/1112025/)
+- [Anion gap](anion-gap/index.html) · Sodium − chloride − bicarbonate · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5757582/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980140/)
+- [Winter’s formula](winter/index.html) · Expected PaCO₂ = 1.5 × bicarbonate + 8, with a range of ±2 mmHg · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5984920/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC3680269/)
+- [Delta ratio](delta-ratio/index.html) · (Gap − 12) ÷ (24 − bicarbonate) · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980140/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/)
+- [Glucose-corrected sodium](corrected-sodium/index.html) · Sodium + 1.6 × (glucose − 100) ÷ 100 · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7479837/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC6806024/)
+- [CURB-65](curb-65/index.html) · One each for confusion, urea >7, rate ≥30, systolic <90 or diastolic ≤60, and age ≥65 · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2117168/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC5506119/)
+- [San Francisco Syncope Rule](syncope/index.html) · 1 if hematocrit <30%, heart failure history, abnormal ECG, dyspnea or triage SBP <90. Otherwise 0. · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3193115/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC5052859/)
+- [Glasgow Coma Scale](glasgow-coma-scale/index.html) · Eye + verbal + motor response · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4071859/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC3773068/)
+- [Weighted Revised Trauma Score](revised-trauma/index.html) · 0.9368 × GCS code + 0.7326 × pressure code + 0.2908 × respiratory code · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5496419/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC9634297/)
+- [Osmolal gap](osmolal-gap/index.html) · Measured − (2 × sodium + glucose ÷ 18 + BUN ÷ 2.8) · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5757582/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC6683589/)
+- [Lactate change](lactate-change/index.html) · 100 × (initial − repeat) ÷ initial · [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4751685/) · [Further reading](https://pmc.ncbi.nlm.nih.gov/articles/PMC13618111/)

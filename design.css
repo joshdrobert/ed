@@ -18,3 +18,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid cur
 .back{column-gap:16px;row-gap:8px;letter-spacing:normal}
 .back span{display:inline-block;white-space:nowrap;font:500 14px system-ui;padding:9px 0 9px 9px;letter-spacing:normal;text-transform:none}
 @media(max-width:760px){.picker a{font-size:14px;padding:9px 6px;gap:5px}.picker a svg{width:21px;flex-shrink:0}}
+
+.switcher{padding:0;margin:0;border:0;min-width:0;color:inherit}.switcher summary{display:list-item;cursor:pointer;min-height:44px;line-height:1.45;font:600 15px/1.4 system-ui;padding:12px 0}.switcher summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}.switcher .picker{padding:6px 5px 12px;overflow-wrap:anywhere}.switcher .picker a{min-width:0;line-height:1.38}.field select{max-width:100%;min-width:0;padding:11px;font-size:16px;border-radius:6px}.reading,.reading a,#hint,#equation{overflow-wrap:anywhere}.unit{white-space:normal;overflow-wrap:anywhere}.field,.control{min-width:0}@media(max-width:740px){.switcher summary{font-size:14px}.switcher .picker a{font-size:14px}.switcher .picker small{font-size:11px}}
+.control .unit{white-space:nowrap;flex-shrink:0;overflow-wrap:normal}.control select{width:100%}
+.switcher{align-self:start}.switcher .picker{max-height:64vh;overflow:auto}.switcher summary{color:#7be1d3}.control select{background:#112534;color:white}select option{background:#112534}

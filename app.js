@@ -5,17 +5,17 @@ let current, last, demo=false, transfer,active,version=0
 const rounds=(n,d=3)=>n===0?'0':Math.abs(n)<.001?Number(n.toPrecision(3)).toString():Number(n.toFixed(d)).toString()
 const choices=(name,i)=>name==='CHA₂DS₂-VA'&&i===2?['Under 65','65–74','75 or older']:name==='Duke treadmill score'&&i===2?['None','Nonlimiting','Exercise-limiting']:null
 function field([label,min,max,example],i){
- const k='v'+i,opt=choices(current.name,i)
+ const k='v'+i,opt=current.options?.[i]??choices(current.name,i)
  const unit=label.match(/ \(([^()]+)\)$/)?.[1]||''
- const title=opt?(current.name==='CHA₂DS₂-VA'?'Age (years)':'Angina during exercise'):label.replace(/ \([^()]+\)$/,'')
+ const title=current.options?.[i]?label.split(' (')[0]:opt?(current.name==='CHA₂DS₂-VA'?'Age (years)':'Angina during exercise'):label.replace(/ \([^()]+\)$/,'')
  if(unit==='yes/no')return '<div class="field" role="group" aria-labelledby="label'+i+'"><span id="label'+i+'">'+title+'</span><div class="switch">'+['No','Yes'].map((x,j)=>'<label><input type="radio" name="'+k+'" value="'+j+'">'+x+'</label>').join('')+'</div></div>'
- if(opt)return '<label class="field">'+title+'<span class="control"><select id="'+k+'"><option value="">Choose</option>'+opt.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')+'</select></span></label>'
+ if(opt)return '<label class="field">'+title+'<span class="control"><select id="'+k+'"><option value="">Choose</option>'+opt.map((x,j)=>'<option value="'+(j+min)+'">'+x+'</option>').join('')+'</select></span></label>'
  const integer=unit==='integer'
  return '<label class="field">'+title+'<span class="control"><input id="'+k+'" type="text" autocomplete="off" inputmode="'+(integer?'numeric':min<0?'text':'decimal')+'" placeholder="'+(integer||unit==='fraction'?min+'–'+max:'Enter value')+'" maxlength="18"><span class="unit">'+(integer?'':unit)+'</span></span></label>'
 }
 function raw(i){return $('v'+i)?.value??document.querySelector('[name=v'+i+']:checked')?.value??''}
 function set(i,v){if($('v'+i))$('v'+i).value=v;else document.querySelectorAll('[name=v'+i+']').forEach(e=>e.checked=String(v)===e.value)}
-function cross(name,[a,b,c]){
+function cross(name,[a,b,c,d,e,f]){if(name==='CURB-65'&&(f>e))return 'Systolic pressure cannot be below diastolic pressure.';
  return ''
 }
 function calculate(){
@@ -84,7 +84,7 @@ function explain([a,b,c,d,e,f,g,h],r){
  }
  const marks=n=>'<div class="marks">'+Array.from({length:n},(_,i)=>'<span class="'+(i<r?'on':'')+'">'+(i+1)+'</span>').join('')+'</div>'
  let body=''
- switch(current.name){case 'Modified shock index':body=facts(['Heart rate',fmt(a)+' bpm'],['MAP',fmt(b)+' mmHg']);break;case 'Plasma osmolality':body=facts(['Sodium term',fmt(2*a)],['Glucose term',fmt(b/18)],['BUN term',fmt(c/2.8)]);break;
+ switch(current.name){case 'Anion gap':body=facts(['Measured anions',fmt(b+c)+' mmol/L'],['Sodium',fmt(a)+' mmol/L']);break;case 'Winter’s formula':body=facts(['Lower bound',fmt(r-2)+' mmHg'],['Upper bound',fmt(r+2)+' mmHg']);break;case 'Delta ratio':body=facts(['Gap rise',fmt(a-12)+' mmol/L'],['Bicarbonate fall',fmt(24-b)+' mmol/L']);break;case 'Glucose-corrected sodium':body=facts(['Glucose above reference',fmt(b-100)+' mg/dL'],['Adjustment',fmt(r-a)+' mmol/L']);break;case 'CURB-65':body=facts(['Confusion / urea / rate',b+' / '+Number(c>7)+' / '+Number(d>=30)],['Pressure / age',Number(e<90||f<=60)+' / '+Number(a>=65)]);break;case 'San Francisco Syncope Rule':body=facts(['Rule',r?'Positive':'Negative'],['Criteria present',Number(a<30)+b+c+d+Number(e<90)]);break;case 'Glasgow Coma Scale':body=facts(['Components','E'+a+' V'+b+' M'+c],['Scale range','3–15']);break;case 'Weighted Revised Trauma Score':body=facts(['GCS code',(a>=13?4:a>=9?3:a>=6?2:a>=4?1:0)],['SBP code',(b>89?4:b>=76?3:b>=50?2:b>0?1:0)],['RR code',(c>29?3:c>=10?4:c>=6?2:c>0?1:0)]);break;case 'Osmolal gap':body=facts(['Calculated',fmt(2*b+c/18+d/2.8)+' mOsm/kg'],['Measured',fmt(a)+' mOsm/kg']);break;case 'Lactate change':body=facts(['Absolute drop',fmt(a-b)+' mmol/L'],['Direction',r===0?'Unchanged':r>0?'Falling':'Rising']);break;case 'Modified shock index':body=facts(['Heart rate',fmt(a)+' bpm'],['MAP',fmt(b)+' mmHg']);break;case 'Plasma osmolality':body=facts(['Sodium term',fmt(2*a)],['Glucose term',fmt(b/18)],['BUN term',fmt(c/2.8)]);break;
  case 'Shock index':body=facts(['Heart rate',fmt(a)+' bpm'],['Systolic',fmt(b)+' mmHg']);break
  case 'qSOFA':body=marks(3)+facts(['Criteria present',r+' of 3']);break
  case 'ROX index':body=facts(['SpO₂ / FiO₂',fmt(a/b)],['Respiratory rate',fmt(c)+' /min']);break
@@ -107,11 +107,11 @@ $('again').onclick=()=> $('clear').click()
 document.addEventListener('keydown',event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return
  if(event.target.matches('input,textarea,select')){
- if(event.key==='Enter'){
+ if(event.key==='Enter'&&event.target.tagName!=='SELECT'){
  event.preventDefault()
  const items=[...$('fields').querySelectorAll('.field')]
  const next=items[items.indexOf(event.target.closest('.field'))+1]
- if(next)(next.querySelector(':checked')||next.querySelector('input'))?.focus()
+ if(next)(next.querySelector(':checked')||next.querySelector('input,select'))?.focus()
  else if(last)$('copy').focus()
  }
  return
