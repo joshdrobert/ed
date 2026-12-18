@@ -1,3 +1,12 @@
+# Shiftline
+
+- [Shock index](shock-index/index.html)
+- [qSOFA](qsofa/index.html)
+- [ROX index](rox-index/index.html)
+- [Albumin-adjusted anion gap](albumin-adjusted-anion-gap/index.html)
+- [Modified shock index](modified-shock-index/index.html)
+- [Plasma osmolality](plasma-osmolality/index.html)
+
 # Emergency Medicine
 
 [Open the calculator site](https://joshdrobert.github.io/ed/). All calculations use the inputs on this page. No account, remote model or server-side computation is required.

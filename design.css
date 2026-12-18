@@ -12,3 +12,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid cur
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .picker b{flex-shrink:0;white-space:nowrap}
+
+.back{display:inline-flex;gap:9px;align-items:center;flex-wrap:wrap;font:600 clamp(19px,2vw,24px)/1.2 system-ui;color:inherit;text-decoration:none}.back span{font:500 14px system-ui;text-decoration:underline;text-underline-offset:4px}.back img{width:34px}.reading{padding-block:14px;display:grid;gap:6px;font-size:15px}.reading a{line-height:1.45}.picker a,.back{min-height:44px}
+/* spacing */
+.back{column-gap:16px;row-gap:8px;letter-spacing:normal}
+.back span{display:inline-block;white-space:nowrap;font:500 14px system-ui;padding:9px 0 9px 9px;letter-spacing:normal;text-transform:none}
+@media(max-width:760px){.picker a{font-size:14px;padding:9px 6px;gap:5px}.picker a svg{width:21px;flex-shrink:0}}

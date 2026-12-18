@@ -43,7 +43,7 @@ function calculate(){
 function show(idx,carry){
  active=idx;current=models[idx];demo=carry?.demo??false;const m=current
  picker.forEach((e,i)=>i===idx?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'))
- document.title=m.name+' · '+specialty
+ document.title=m.name+' · Shiftline'
  $('title').textContent=m.name;$('purpose').textContent=m.purpose;$('hint').textContent=m.limit
  $('fields').innerHTML=m.fields.map(field).join('')
  $('equation').textContent=m.formula
@@ -53,7 +53,7 @@ function show(idx,carry){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('work').animate([{opacity:.98,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:240})
 }
 function route(){
- const id=Math.max(0,models.findIndex(m=>'#'+m.slug===location.hash))
+ const id=Number(document.body.dataset.page)
  const carry=transfer?.id===id&&transfer?.selected?transfer:null;show(id,carry)
 }
 $('pair').onclick=()=>{if(transfer){transfer.selected=true;location.hash=models[transfer.id].slug}}
@@ -84,7 +84,7 @@ function explain([a,b,c,d,e,f,g,h],r){
  }
  const marks=n=>'<div class="marks">'+Array.from({length:n},(_,i)=>'<span class="'+(i<r?'on':'')+'">'+(i+1)+'</span>').join('')+'</div>'
  let body=''
- switch(current.name){
+ switch(current.name){case 'Modified shock index':body=facts(['Heart rate',fmt(a)+' bpm'],['MAP',fmt(b)+' mmHg']);break;case 'Plasma osmolality':body=facts(['Sodium term',fmt(2*a)],['Glucose term',fmt(b/18)],['BUN term',fmt(c/2.8)]);break;
  case 'Shock index':body=facts(['Heart rate',fmt(a)+' bpm'],['Systolic',fmt(b)+' mmHg']);break
  case 'qSOFA':body=marks(3)+facts(['Criteria present',r+' of 3']);break
  case 'ROX index':body=facts(['SpO₂ / FiO₂',fmt(a/b)],['Respiratory rate',fmt(c)+' /min']);break
@@ -116,7 +116,7 @@ document.addEventListener('keydown',event=>{
  }
  return
  }
- if($('shortcuts').checked && /^[1-4]$/.test(event.key)){event.preventDefault();picker[Number(event.key)-1].click()}
+ if($('shortcuts').checked && /^[1-6]$/.test(event.key)){event.preventDefault();picker[Number(event.key)-1].click()}
 })
 
 document.querySelector(".skip").onclick=e=>{e.preventDefault();$("title").focus()}
