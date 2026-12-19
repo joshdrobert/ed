@@ -22,3 +22,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid cur
 .switcher{padding:0;margin:0;border:0;min-width:0;color:inherit}.switcher summary{display:list-item;cursor:pointer;min-height:44px;line-height:1.45;font:600 15px/1.4 system-ui;padding:12px 0}.switcher summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}.switcher .picker{padding:6px 5px 12px;overflow-wrap:anywhere}.switcher .picker a{min-width:0;line-height:1.38}.field select{max-width:100%;min-width:0;padding:11px;font-size:16px;border-radius:6px}.reading,.reading a,#hint,#equation{overflow-wrap:anywhere}.unit{white-space:normal;overflow-wrap:anywhere}.field,.control{min-width:0}@media(max-width:740px){.switcher summary{font-size:14px}.switcher .picker a{font-size:14px}.switcher .picker small{font-size:11px}}
 .control .unit{white-space:nowrap;flex-shrink:0;overflow-wrap:normal}.control select{width:100%}
 .switcher{align-self:start}.switcher .picker{max-height:64vh;overflow:auto}.switcher summary{color:#7be1d3}.control select{background:#112534;color:white}select option{background:#112534}
+
+#manualCopy{width:100%;min-height:8rem;font:inherit;background:var(--bg);color:inherit;padding:.75rem}
+.insight{margin:16px 0;padding:16px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);overflow-wrap:anywhere}
+.insight p,.insight label{margin:.6rem 0}
+.insight>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.45rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent);font-variant-numeric:tabular-nums}
+.insight a{display:inline-block;padding:.7rem 0}
+.insight output{font-weight:700;font-size:1.15rem}

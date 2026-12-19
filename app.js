@@ -19,7 +19,7 @@ function cross(name,[a,b,c,d,e,f]){if(name==='CURB-65'&&(f>e))return 'Systolic p
  return ''
 }
 function calculate(){
- version++;$('fields').inert=demo;if($('quick'))$('quick').inert=demo;$('breakdown').replaceChildren();$('mode').hidden=!demo;$('clear').textContent=demo?'Start blank':'Clear';last=null;transfer=null;$('copy').disabled=true;$('copy').textContent='Copy result';$('pair').hidden=true;$('value').textContent='';$('summary').textContent=''
+ version++;$('manualCopy')?.remove();$('insight')?.remove();$('fields').inert=demo;if($('quick'))$('quick').inert=demo;$('breakdown').replaceChildren();$('mode').hidden=!demo;$('clear').textContent=demo?'Start blank':'Clear';last=null;transfer=null;$('copy').disabled=true;$('copy').textContent='Copy result';$('pair').hidden=true;$('value').textContent='';$('summary').textContent=''
  const nums=[];let error='',missing=0
  current.fields.forEach(([label,min,max],i)=>{
   const rawValue=raw(i).trim().replace('−','-'),x=Number(rawValue)
@@ -36,7 +36,7 @@ function calculate(){
  if(!Number.isFinite(result)){$('summary').textContent='Check the values and units.';return}
  explain(nums,result);last=rounds(result)+' '+current.unit
  $('value').textContent=rounds(result);$('summary').textContent=' '+current.unit
- $('copy').disabled=false
+ $('copy').disabled=false;measurementCheck(nums,result)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('value').animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180})
  const pair=(id,values,text)=>{transfer={id,values,demo};$('pair').hidden=false;$('pair').textContent=text+' →'}
 }
@@ -63,7 +63,7 @@ $('fields').oninput=()=>{calculate()}
 $('copy').onclick=async()=>{
  if(last===null)return
  const v=version,text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([l],i)=>l+' '+(l.includes('yes/no')?(raw(i)==='1'?'Yes':'No'):$('v'+i)?.selectedOptions?.[0]?.textContent??raw(i))).join(' · ')+'\n'+current.url
- try{await navigator.clipboard.writeText(text);if(v===version)$('copy').textContent='Copied'}catch{if(v===version){const range=document.createRange();range.selectNodeContents($('readout'));getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent='Select and copy'}}
+ try{await navigator.clipboard.writeText(text);if(v===version)$('copy').textContent='Copied'}catch{if(v===version){$('manualCopy')?.remove();const note=document.createElement('textarea');note.id='manualCopy';note.readOnly=true;note.setAttribute('aria-label','Result with measurements and source');note.value=text;$('fields').before(note);note.focus();note.select();$('copy').textContent='Select and copy'}}
 }
 addEventListener('hashchange',()=>{route();$('title').focus({preventScroll:true});if(innerWidth<761)$('work').scrollIntoView({block:'start'})})
 addEventListener('pageshow',e=>{if(e.persisted)show(active)})
@@ -132,3 +132,11 @@ function reflectInputs(){
  }
 }
 new MutationObserver(reflectInputs).observe($('summary'),{childList:true})
+
+
+function measurementCheck([s,g],result){
+ if(current.slug!=='corrected-sodium')return
+ const alt=s+2.4*(g-100)/100
+ $('breakdown').insertAdjacentHTML('afterend','<section class="insight" id="insight"><strong>Correction factor sensitivity</strong><p>Linear estimates in mmol/L per 100 mg/dL above 100.</p><div>Katz · 1.6<b>'+rounds(result)+' mmol/L</b></div><div>Hillier · 2.4<b>'+rounds(alt)+' mmol/L</b></div><p>Difference of '+rounds(alt-result)+' mmol/L. Hillier observed nonlinearity above 400 mg/dL. Only Katz is copied.</p><a href="https://pubmed.ncbi.nlm.nih.gov/10225241/" target="_blank" rel="noopener">Hillier et al. · 1999 ↗</a></section>')
+ last+=' (Katz, factor 1.6)'
+}
